@@ -1,0 +1,24 @@
+package sn.taskcore;
+
+import org.springframework.stereotype.Service;
+import sn.taskcore.repository.TaskRepository;
+
+import java.util.List;
+
+@Service
+public class TaskService {
+
+    private final TaskRepository repository;
+
+    public TaskService(TaskRepository repository) {
+        this.repository = repository;
+    }
+
+    // 🔹 Création d’une nouvelle tâche
+    public Task createTask(String title, String description) {
+        Task task = new Task(title, description, TaskStatus.TODO);
+        return repository.save(task);
+    }
+
+
+}
