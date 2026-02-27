@@ -20,5 +20,11 @@ public class TaskService {
         return repository.save(task);
     }
 
+    // 🔹 Liste des tâches avec leurs statuts
+    public List<Task> listTasks() {
+        return repository.findAll();
+    }
+
+
 
 }
